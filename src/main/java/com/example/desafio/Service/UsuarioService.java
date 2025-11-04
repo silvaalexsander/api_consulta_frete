@@ -2,16 +2,14 @@ package com.example.desafio.Service;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import com.example.desafio.Entities.UsuarioModel;
 import com.example.desafio.Repository.UsuarioRepository;
 
 @Service
-public class UsuarioService  implements IUsuarioService {
+public class UsuarioService {
 
-    @Autowired
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
 
@@ -20,14 +18,17 @@ public class UsuarioService  implements IUsuarioService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    @Override
-    public UsuarioModel salvar(UsuarioModel usuario) {
-        usuario.setSenha(passwordEncoder.encode(usuario.getSenha()));
-        return usuarioRepository.save(usuario);
+    public UsuarioModel salvar(UsuarioModel model) {
+        // Criptografa a senha antes de salvar
+        model.setSenha(passwordEncoder.encode(model.getSenha()));
+        return usuarioRepository.save(model);
     }
 
-    @Override
     public List<UsuarioModel> listarTodos() {
         return usuarioRepository.findAll();
+    }
+
+    public UsuarioModel buscarPorCelular(String celular) {
+        return usuarioRepository.findByCelular(celular).orElse(null);
     }
 }

@@ -8,48 +8,48 @@ public class UsuarioModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "ID_USUARIO")
-    private Integer IdUsuario;
+    private Integer idUsuario;
 
     @Column(name = "NOME", nullable = true)
-    private String Nome;
+    private String nome;
 
     @Column(name = "CELULAR", nullable = true, unique = true)
-    private String Celular;
+    private String celular;
 
     @Column(name = "SENHA", nullable = true)
-    private String Senha;
+    private String senha;
 
-    // Getters and Setters
-
+    // Getters and Setters (camelCase)
     public Integer getId() {
-        return IdUsuario;
+        return idUsuario;
     }
 
     public void setId(Integer id) {
-        this.IdUsuario = id;
+        this.idUsuario = id;
     }
 
     public String getNome() {
-        return Nome;
+        return nome;
     }
 
     public void setNome(String nome) {
-        this.Nome = nome;
+        this.nome = nome;
     }
 
     public String getCelular() {
-        return Celular;
+        return celular;
     }
 
     public void setCelular(String celular) {
-        this.Celular = celular;
+        this.celular = celular;
     }
 
     public String getSenha() {
-        return Senha;
+        return senha;
     }
 
     public void setSenha(String senha) {
-        this.Senha = senha;
+        this.senha = senha;
     }
+
 }
